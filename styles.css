@@ -1,0 +1,57 @@
+/* FinFlow Hub — Editorial Finance & Smart Calculator Suite */
+
+:root {
+  --bg-page: #f8faf9;
+  --bg-card: #ffffff;
+  --bg-soft: #ecfdf5;
+  --border-subtle: #d1fae5;
+  --border-card: #e2e8f0;
+  --ink-main: #0f172a;
+  --ink-muted: #475569;
+  --brand: #047857;
+  --brand-dark: #064e3b;
+  --accent: #d97706;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--ink-main);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.ff-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
+}
+
+.ff-tab-btn {
+  transition: all 0.16s ease;
+  border: 1px solid var(--border-card);
+  background-color: #ffffff;
+  color: var(--ink-muted);
+}
+
+.ff-tab-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand-dark);
+  background-color: var(--bg-soft);
+}
+
+.ff-tab-btn.active {
+  background-color: var(--brand-dark);
+  color: #ffffff;
+  border-color: var(--brand-dark);
+  box-shadow: 0 6px 16px -4px rgba(6, 78, 59, 0.35);
+}
+
+.ff-ad-slot {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+}
+
+input[type="range"] {
+  accent-color: #047857;
+}

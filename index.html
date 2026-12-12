@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FinFlow Hub — Smart Loan EMI, SIP, Salary, Freelance &amp; ROI Calculators</title>
+  <meta name="description" content="Free interactive finance calculators for Loan EMI, SIP Wealth Growth, Compound Interest, Freelance Hourly Rate, Salary Take-Home, and Business ROI with instant schedules and CSV export.">
+  <meta name="keywords" content="loan emi calculator, sip calculator, compound interest calculator, freelance rate calculator, salary take home calculator, roi calculator, financial planning tools">
+  <meta name="author" content="Manmath Sangave">
+  <meta name="robots" content="index, follow">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23064e3b'/><text x='5' y='22' font-family='Arial Black' font-size='14' font-weight='900' fill='%2334d399'>FF</text></svg>">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- AD_SLOT_POPUNDER: Paste your new domain's Adsterra Popunder script here -->
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-900 text-emerald-300 flex items-center justify-center font-black text-sm shadow-sm">FF</div>
+        <div>
+          <span class="text-lg font-extrabold tracking-tight text-slate-900">FinFlow <span class="text-emerald-700">Hub</span></span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Smart Calculators</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#calculator" class="hover:text-emerald-700 transition">Calculators</a>
+        <a href="#schedule" class="hover:text-emerald-700 transition">Schedule</a>
+        <a href="#guides" class="hover:text-emerald-700 transition">Money Guides</a>
+        <a href="#faq" class="hover:text-emerald-700 transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <label for="currencySelect" class="sr-only">Currency</label>
+        <select id="currencySelect" class="text-xs font-bold bg-slate-100 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800 outline-none">
+          <option value="$">USD ($)</option>
+          <option value="₹">INR (₹)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+        </select>
+        <a href="#calculator" class="px-3.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold transition shadow-sm">
+          Calculate Now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- Top Leaderboard Ad Slot (728x90 Desktop / Responsive) -->
+    <div class="ff-ad-slot p-3 flex flex-col items-center justify-center overflow-x-auto">
+      <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold mb-1.5">Advertisement</span>
+      <div id="ad-slot-top-728x90" class="min-h-[90px] w-full flex items-center justify-center text-xs text-slate-400">
+        <!-- AD_SLOT_TOP_728x90: Paste 728x90 (or 468x60) Adsterra Banner here -->
+        <span>728&times;90 Ad Space Ready</span>
+      </div>
+    </div>
+
+    <!-- Hero Header + Calculator Switcher Tabs -->
+    <section id="calculator" class="space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-2">
+            <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Real-Time Financial Planning Suite
+          </span>
+          <h1 id="calcTitle" class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900">Loan &amp; EMI Calculator</h1>
+          <p id="calcSubtitle" class="text-sm text-slate-600 mt-1">Calculate monthly EMI, total interest payable, and year-by-year amortization schedule.</p>
+        </div>
+      </div>
+
+      <!-- 6 Calculator Tabs -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <button class="ff-tab-btn active px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5" data-calc="emi">
+          <i data-lucide="landmark" class="w-3.5 h-3.5"></i> Loan / EMI
+        </button>
+        <button class="ff-tab-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5" data-calc="sip">
+          <i data-lucide="piggy-bank" class="w-3.5 h-3.5"></i> SIP Wealth
+        </button>
+        <button class="ff-tab-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5" data-calc="compound">
+          <i data-lucide="percent" class="w-3.5 h-3.5"></i> Compound
+        </button>
+        <button class="ff-tab-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5" data-calc="freelance">
+          <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Freelance Rate
+        </button>
+        <button class="ff-tab-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5" data-calc="salary">
+          <i data-lucide="wallet" class="w-3.5 h-3.5"></i> Salary Pay
+        </button>
+        <button class="ff-tab-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5" data-calc="roi">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> ROI &amp; Margin
+        </button>
+      </div>
+
+      <!-- Calculator Workbench + High-Visibility 300x250 Sidebar Ad -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left: Sliders & Results (8 cols) -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="ff-card p-6 space-y-6">
+            <div id="calcInputs" class="space-y-5">
+              <!-- Dynamic Sliders via app.js -->
+            </div>
+
+            <!-- 4 KPI Summary Cards -->
+            <div id="summaryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <!-- Dynamic KPI Cards -->
+            </div>
+
+            <!-- Visual Split Bar -->
+            <div class="space-y-1.5 pt-1">
+              <div class="flex justify-between text-xs font-semibold text-slate-600">
+                <span id="ratioLeftLabel">Principal: 50%</span>
+                <span id="ratioRightLabel">Interest: 50%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-amber-200 overflow-hidden">
+                <div id="ratioBar" class="h-full bg-emerald-700 transition-all duration-300" style="width: 50%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mid-Page Native Ad Slot -->
+          <div class="ff-ad-slot p-4">
+            <div class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold text-center mb-2">Sponsored Partner</div>
+            <div id="ad-slot-infeed-native" class="min-h-[90px] flex items-center justify-center text-xs text-slate-400">
+              <!-- AD_SLOT_INFEED_NATIVE: Paste Adsterra Native Banner here -->
+              <span>Native Banner Ad Space Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 300x250 Sticky Ad + Quick Tips (4 cols) -->
+        <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
+          <div class="ff-ad-slot p-3 flex flex-col items-center justify-center">
+            <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold mb-2">Advertisement</span>
+            <div id="ad-slot-sidebar-300x250" class="min-w-[300px] min-h-[250px] flex items-center justify-center text-xs text-slate-400">
+              <!-- AD_SLOT_SIDEBAR_300x250: Paste Adsterra 300x250 Banner here -->
+              <span>300&times;250 Ad Space Ready</span>
+            </div>
+          </div>
+
+          <div class="ff-card p-5 space-y-3 bg-emerald-950 text-white border-emerald-900">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Smart Money Tip</div>
+            <h3 id="guideTitle" class="text-base font-bold">How Loan EMI &amp; Interest Amortization Works</h3>
+            <p id="guideText" class="text-xs text-emerald-100/80 leading-relaxed"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Year-by-Year Schedule Table -->
+    <section id="schedule" class="ff-card overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Detailed Breakdown &amp; Schedule</h2>
+          <p class="text-xs text-slate-500">Updates automatically as you adjust sliders above</p>
+        </div>
+        <button onclick="exportScheduleCSV()" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+        </button>
+      </div>
+      <div class="overflow-x-auto max-h-96">
+        <table class="w-full text-left border-collapse">
+          <thead id="scheduleHead" class="bg-slate-50 sticky top-0 border-b border-slate-200"></thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Educational Guides (High-Value Content for SEO & Ad RPM) -->
+    <section id="guides" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <article class="ff-card p-6 space-y-2">
+        <span class="text-[11px] font-bold uppercase text-emerald-700">Loans &amp; Debt</span>
+        <h3 class="text-base font-bold text-slate-900">The 50/30/20 Budget Rule</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">Allocate 50% of after-tax income to essentials (housing, EMIs, groceries), 30% to lifestyle choices, and at least 20% to SIPs, emergency savings, and debt prepayment.</p>
+      </article>
+      <article class="ff-card p-6 space-y-2">
+        <span class="text-[11px] font-bold uppercase text-emerald-700">Investing</span>
+        <h3 class="text-base font-bold text-slate-900">Rule of 72 for Doubling Money</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">Divide 72 by your expected annual return rate to estimate how many years it takes to double your investment. At 12% p.a., your money doubles roughly every 6 years.</p>
+      </article>
+      <article class="ff-card p-6 space-y-2">
+        <span class="text-[11px] font-bold uppercase text-emerald-700">Freelancing</span>
+        <h3 class="text-base font-bold text-slate-900">Always Factor Non-Billable Hours</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">In a 40-hour workweek, typically only 25–30 hours are billable. Pricing your hourly rate around actual billable hours ensures steady annual income.</p>
+      </article>
+    </section>
+
+    <!-- Bottom Banner Ad Slot (468x60) -->
+    <div class="ff-ad-slot p-3 flex flex-col items-center justify-center overflow-x-auto">
+      <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold mb-1.5">Advertisement</span>
+      <div id="ad-slot-bottom-468x60" class="min-h-[60px] flex items-center justify-center text-xs text-slate-400">
+        <!-- AD_SLOT_BOTTOM_468x60: Paste Adsterra 468x60 Banner here -->
+        <span>468&times;60 Ad Space Ready</span>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="max-w-4xl mx-auto space-y-3">
+      <h2 class="text-xl font-bold text-slate-900 text-center mb-4">Frequently Asked Questions</h2>
+      <details class="ff-card p-4 group">
+        <summary class="text-sm font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">
+          <span>Is my financial data stored or uploaded anywhere?</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform"></i>
+        </summary>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">No. All calculations run 100% locally in your browser. Nothing is sent to any server.</p>
+      </details>
+      <details class="ff-card p-4 group">
+        <summary class="text-sm font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">
+          <span>Can I export my loan amortization or SIP table?</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform"></i>
+        </summary>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">Yes! Click the "Export CSV" button above the breakdown table to download a spreadsheet-ready report anytime.</p>
+      </details>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-6 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>&copy; 2026 <strong>FinFlow Hub</strong> &mdash; Built by Manmath Sangave. Educational &amp; planning estimates only.</div>
+      <div class="flex gap-4">
+        <a href="#calculator" class="hover:text-emerald-700">Calculators</a>
+        <a href="#guides" class="hover:text-emerald-700">Guides</a>
+        <a href="#faq" class="hover:text-emerald-700">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <!-- AD_SLOT_SOCIALBAR: Paste your new domain's Adsterra Social Bar script here -->
+</body>
+</html>
